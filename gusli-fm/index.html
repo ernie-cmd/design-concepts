@@ -63,7 +63,7 @@ toggle.onclick=()=>{
  toggle.setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');
 };
 async function decrypt(name,key) {
- const response=await fetch('./'+name,{credentials:'omit'});
+ const response=await fetch('./'+name,{credentials:'omit',cache:name==='start.bin'?'no-store':'default'});
  if(!response.ok)throw Error('offline');
  const data=new Uint8Array(await response.arrayBuffer());
  if(data.length<28)throw Error('invalid');
