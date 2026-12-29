@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUSLI FM · Закрытый просмотр</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101011">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline' blob:; img-src blob: data:; font-src blob: data:; media-src blob:; connect-src 'self'; frame-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM5IDAgMzYgMzUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icmVkIiB4MT0iMCIgeDI9IjEiIHkxPSIuMzUiIHkyPSIuNiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmODU3YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y2MzU1NiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0idXJsKCNyZWQpIiBkPSJNNDAgOS41YTcgNyAwIDAgMSA2LjItN0w2NS44LjFhNyA3IDAgMCAxIDcuOSA2LjcgMTEgMTEgMCAwIDAtNy45IDIuOGwtMjUuNyAxLjN6bTAgNC42IDIzLjUtMS4ycS0uNiAxLjItLjggMi42SDQwem0yMi42IDQuNkg0MC4xdjEuNGwyMy4zIDEuM3EtLjUtMS40LS44LTIuN20zIDYtMjUuNS0xLjR2MS4yYTcgNyAwIDAgMCA2IDdsMTkuNyAyLjRhNyA3IDAgMCAwIDcuOS02LjMgMTAgMTAgMCAwIDEtOC0zIi8+PC9zdmc+">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#101011;color:white;height:100%;font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+body{display:grid;place-items:center}
+main{width:min(100% - 38px,430px);margin:auto;padding:40px 0}
+#logo{display:block;width:182px;height:auto;margin-bottom:42px}
+h1{font-size:clamp(25px,6.8vw,34px);line-height:1.13;letter-spacing:-.04em;margin:0 0 30px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+input,button{font:inherit;color:inherit;border-radius:2px;min-height:54px}
+input{width:100%;padding:0 54px 0 15px;border:1px solid #5b5b61;background:#242427}
+input::placeholder{color:#bdbdc4}
+button{border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
+button:focus-visible,input:focus-visible{outline:2px solid #ff5265;outline-offset:3px}
+#enter,#retry{background:#d6203c;color:white;width:100%;font-weight:700;margin-top:20px}
+#enter:hover,#retry:hover{background:#b61832}
+button:disabled{opacity:.7;cursor:progress}
+.field{position:relative}
+#toggle{position:absolute;right:3px;top:3px;width:48px;min-height:48px;background:transparent;color:#ceced3}
+#toggle:hover{color:white}
+#toggle[aria-pressed=false] .slash{display:none}
+#feedback{margin:14px 0 0;color:#ff8794;min-height:24px;font-size:15px}
+[hidden]{display:none!important}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#101011}
+#progress{position:fixed;top:0;z-index:10;background:#ff5265;height:3px;left:0;width:60%;animation:waiting 1.4s ease-in-out infinite alternate}
+@keyframes waiting{to{width:96%}}
+@media(prefers-reduced-motion:reduce){#progress{animation:none}}
+</style></head>
+<body>
+<main id="entry">
+<img id="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM5LjggLS4xIDE1MCAzNC42IiByb2xlPSJpbWciPjx0aXRsZT5HVVNMSSBGTS4g0JzRg9C30YvQutCw0LvRjNC90YvQuSDRgdC10YDQstC40YE8L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icmVkIiB4MT0iMCIgeDI9IjEiIHkxPSIuMzUiIHkyPSIuNiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmODU3YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y2MzU1NiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0idXJsKCNyZWQpIiBkPSJNNDAgOS41YTcgNyAwIDAgMSA2LjItN0w2NS44LjFhNyA3IDAgMCAxIDcuOSA2LjcgMTEgMTEgMCAwIDAtNy45IDIuOGwtMjUuNyAxLjN6bTAgNC42IDIzLjUtMS4ycS0uNiAxLjItLjggMi42SDQwem0yMi42IDQuNkg0MC4xdjEuNGwyMy4zIDEuM3EtLjUtMS40LS44LTIuN20zIDYtMjUuNS0xLjR2MS4yYTcgNyAwIDAgMCA2IDdsMTkuNyAyLjRhNyA3IDAgMCAwIDcuOS02LjMgMTAgMTAgMCAwIDEtOC0zIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4yIC0yLjUpIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNODguNSAxNi40SDk4djEuNHEwIDQuMS0yLjYgNi42YTkgOSAwIDAgMS02LjcgMi42cS00LjUgMC03LjMtMi45LTMtMy0yLjktNyAwLTQuMiAyLjktNyAyLjgtMyA3LTMgMi43IDAgNC45IDEuM2E5IDkgMCAwIDEgMy40IDMuMmwtMy4yIDEuOGE1IDUgMCAwIDAtMi0xLjlxLTEuNS0uNy0zLS43YTYgNiAwIDAgMC02LjIgNi4zIDYgNiAwIDAgMCAxLjcgNC41IDYgNiAwIDAgMCA0LjcgMS43cTIuMSAwIDMuNi0xdDItMi42aC01Ljh6TTEwNy42IDI3cS0zLjEgMC01LjItMS44YTYgNiAwIDAgMS0yLTQuOFY3LjVoMy43djEyLjZxMCAxLjUuOCAyLjMuOS45IDIuNy45dDIuNi0uOXExLS44IDEtMi4zVjcuNWgzLjd2MTIuOXEwIDMtMiA0LjhhOCA4IDAgMCAxLTUuMyAxLjhNMTI0LjcgMjdxLTIuNyAwLTQuNy0xLjMtMi0xLjItMi43LTMuNGwzLjItMnExLjEgMyA0LjMgM2E0IDQgMCAwIDAgMi4zLS42cS44LS41LjgtMS40IDAtMS0xLTEuNi0uOC0uNi0zLjEtMS4yYTE0IDE0IDAgMCAxLTQtMS44cS0xLjctMS4zLTEuNy0zLjlhNSA1IDAgMCAxIDEuOC00cTEuOC0xLjYgNC40LTEuNiAyLjMgMCA0IDEgMS44IDEuMiAyLjggMy4ybC0zLjIgMS45cS0xLjEtMi41LTMuNi0yLjUtMS4yIDAtMS44LjZ0LS43IDEuMy43IDEuNSAyLjkgMS4ybDEuMy40IDIuNCAxYTUgNSAwIDAgMSAyLjUgNC40cTAgMi43LTIgNC4yLTEuOCAxLjYtNC45IDEuNk0xMzcuNyA3LjVWMjNoNy4ydjMuNmgtMTF2LTE5ek0xNDcgMjYuNnYtMTloMy44djE5eiIvPjxwYXRoIGZpbGw9IiNiNWIyYjEiIGQ9Ik0xNjUuNyA3LjV2My42SDE1OHY0LjVoNy4zdjMuNmgtNy4zdjcuNGgtMy44di0xOXpNMTgzLjEgNy41aDMuOHYxOWgtMy43VjE0LjNsLTUuMyA4LjloLS40bC01LjQtOC44djEyLjNoLTMuN3YtMTloMy44bDUuNSA5eiIvPjwvZz48cGF0aCBmaWxsPSIjYzZjNWM2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MSAzMy42NSkgc2NhbGUoMC4wMDgwMzUxMTY0MzQ3ODkwNzggLS4wMDg4KSIgZD0iTTExOCAwVjcwMEgxNzlMNDk5IDE1NEg0NjdMNzg0IDcwMEg4NDVWMEg3NzRWNTg5SDc5MUw0OTkgODlINDY0TDE3MCA1ODlIMTg5VjBaTTEwNDggOSAxMDY5IDY5UTExMjAgNDkgMTE2NS4wIDU5LjVRMTIxMCA3MCAxMjQ4IDEzMEwxMjgyIDE4NEwxMjg5IDE5M0wxNTU3IDcwMEgxNjMxTDEzMTMgMTE0UTEyODEgNTMgMTIzNy41IDIzLjBRMTE5NCAtNyAxMTQ1LjUgLTkuMFExMDk3IC0xMSAxMDQ4IDlaTTEyODcgMTI2IDk4NCA3MDBIMTA2M0wxMzI3IDE4N1pNMTkxOSAtNlExODMzIC02IDE3NjIuMCAxNi41UTE2OTEgMzkgMTY0NyA4MEwxNjc1IDEzNlExNzE2IDk5IDE3NzkuMCA3OC4wUTE4NDIgNTcgMTkyMCA1N1EyMDI4IDU3IDIwODAuMCA5NS41UTIxMzIgMTM0IDIxMzIgMTk5UTIxMzIgMjQ0IDIxMDguNSAyNzQuMFEyMDg1IDMwNCAyMDQzLjUgMzE4LjVRMjAwMiAzMzMgMTk0NiAzMzNIMTc4N1YzOTNIMTk0M1EyMDE4IDM5MyAyMDYwLjAgNDIzLjBRMjEwMiA0NTMgMjEwMiA1MTFRMjEwMiA1NTYgMjA3Ni41IDU4NS4wUTIwNTEgNjE0IDIwMDkuNSA2MjcuNVExOTY4IDY0MSAxOTE5IDY0MVExODgyIDY0MSAxODQzLjUgNjM0LjBRMTgwNSA2MjcgMTc2OS41IDYxNC4wUTE3MzQgNjAxIDE3MDQgNTgzTDE2ODEgNjQyUTE3MzMgNjczIDE3OTUuMCA2ODkuMFExODU3IDcwNSAxOTE5IDcwNVExOTcwIDcwNSAyMDE2LjAgNjk0LjBRMjA2MiA2ODMgMjA5OC4wIDY2MC4wUTIxMzQgNjM3IDIxNTUuMCA2MDIuMFEyMTc2IDU2NyAyMTc2IDUyMFEyMTc2IDQ3MSAyMTUzLjUgNDMzLjBRMjEzMSAzOTUgMjA4OS4wIDM3My4wUTIwNDcgMzUxIDE5OTAgMzUxTDE5OTUgMzc0UTIwNTMgMzc0IDIxMDEuMCAzNTMuMFEyMTQ5IDMzMiAyMTc3LjUgMjkyLjBRMjIwNiAyNTIgMjIwNiAxOTRRMjIwNiAxMzYgMjE3My4wIDkwLjVRMjE0MCA0NSAyMDc2LjUgMTkuNVEyMDEzIC02IDE5MTkgLTZaTTIzODIgMFY3MDBIMjQ1NVY0NTBIMjY3NVEyNzk5IDQ1MCAyODY0LjUgMzk0LjVRMjkzMCAzMzkgMjkzMCAyMzBRMjkzMCAxMTcgMjg2MC4wIDU4LjVRMjc5MCAwIDI2NjAgMFpNMjQ1NSA1OUgyNjU4UTI3NTUgNTkgMjgwNS41IDEwMi4wUTI4NTYgMTQ1IDI4NTYgMjI4UTI4NTYgMzExIDI4MDYuMCAzNTAuNVEyNzU2IDM5MCAyNjU4IDM5MEgyNDU1Wk0zMDUxIDBWNzAwSDMxMjRWMFpNMzgzOSAwIDM1NzAgMzQ5IDM2MzAgMzg1IDM5MjQgMFpNMzM2MCAwVjcwMEgzNDMyVjBaTTM0MTAgMzIxVjM4NkgzNjI5VjMyMVpNMzYzNiAzNDIgMzU2OCAzNTQgMzgyOSA3MDBIMzkwOVpNMzk1OSAwIDQyNzkgNzAwSDQzNTJMNDY3MiAwSDQ1OTRMNDMwMCA2NTdINDMzMEw0MDM2IDBaTTQwODUgMTg3IDQxMDcgMjQ3SDQ1MTRMNDUzNiAxODdaTTQ3NTUgLTZRNDc0MSAtNiA0NzI4LjAgLTQuNVE0NzE1IC0zIDQ2OTkgMUw0NzA1IDY3UTQ3MjIgNjMgNDczOCA2M1E0NzgzIDYzIDQ4MTAuNSA5OC41UTQ4MzggMTM0IDQ4NTIuMCAyMDguNVE0ODY2IDI4MyA0ODcwIDQwMEw0ODgwIDcwMEg1MzU1VjBINTI4MlY2NTZMNTMwMSA2MzZINDkyN0w0OTQ1IDY1N0w0OTM2IDQwMlE0OTMyIDI5NyA0OTIxLjAgMjIwLjVRNDkxMCAxNDQgNDg4OS4wIDkzLjVRNDg2OCA0MyA0ODM1LjAgMTguNVE0ODAyIC02IDQ3NTUgLTZaTTU1OTEgMFY3MDBINTY2NFY0NTBINTg4NFE2MDA4IDQ1MCA2MDczLjUgMzk0LjVRNjEzOSAzMzkgNjEzOSAyMzBRNjEzOSAxMTcgNjA2OS4wIDU4LjVRNTk5OSAwIDU4NjkgMFpNNTY2NCA1OUg1ODY3UTU5NjQgNTkgNjAxNC41IDEwMi4wUTYwNjUgMTQ1IDYwNjUgMjI4UTYwNjUgMzExIDYwMTUuMCAzNTAuNVE1OTY1IDM5MCA1ODY3IDM5MEg1NjY0Wk02ODEzIDBWNzAwSDY4ODZWMFpNNjMwMSAwVjcwMEg2Mzc1VjBaTTYzNjcgMzIzVjM4OEg2ODIwVjMyM1pNNzEyMiAwVjcwMEg3MTk1VjQ1MEg3NDE1UTc1MzkgNDUwIDc2MDQuNSAzOTQuNVE3NjcwIDMzOSA3NjcwIDIzMFE3NjcwIDExNyA3NjAwLjAgNTguNVE3NTMwIDAgNzQwMCAwWk03MTk1IDU5SDczOThRNzQ5NSA1OSA3NTQ1LjUgMTAyLjBRNzU5NiAxNDUgNzU5NiAyMjhRNzU5NiAzMTEgNzU0Ni4wIDM1MC41UTc0OTYgMzkwIDczOTggMzkwSDcxOTVaTTc3OTEgMFY3MDBINzg2NFYwWk04MTAwIDBWNzAwSDgxNzNWMTIwTDg2MjEgNzAwSDg2ODhWMEg4NjE1VjU3OUw4MTY3IDBaTTgzOTIgNzUxUTgzMTcgNzUxIDgyNzMuNSA3ODUuMFE4MjMwIDgxOSA4MjI5IDg4MEg4Mjg0UTgyODUgODQwIDgzMTQuNSA4MTcuMFE4MzQ0IDc5NCA4MzkyIDc5NFE4NDQwIDc5NCA4NDY5LjUgODE3LjBRODQ5OSA4NDAgODUwMCA4ODBIODU1NVE4NTU0IDgxOSA4NTEwLjAgNzg1LjBRODQ2NiA3NTEgODM5MiA3NTFaTTk0OTIgLTZROTQxMyAtNiA5MzQ2LjAgMjAuNVE5Mjc5IDQ3IDkyMzAuMCA5NS4wUTkxODEgMTQzIDkxNTMuNSAyMDguMFE5MTI2IDI3MyA5MTI2IDM1MFE5MTI2IDQyNyA5MTUzLjUgNDkyLjBROTE4MSA1NTcgOTIzMC41IDYwNS4wUTkyODAgNjUzIDkzNDcuMCA2NzkuNVE5NDE0IDcwNiA5NDkzIDcwNlE5NTY5IDcwNiA5NjM2LjAgNjgwLjVROTcwMyA2NTUgOTc0OSA2MDRMOTcwMiA1NTdROTY1OSA2MDEgOTYwNy4wIDYyMC41UTk1NTUgNjQwIDk0OTUgNjQwUTk0MzIgNjQwIDkzNzguMCA2MTguNVE5MzI0IDU5NyA5Mjg0LjAgNTU3LjVROTI0NCA1MTggOTIyMS41IDQ2NS41UTkxOTkgNDEzIDkxOTkgMzUwUTkxOTkgMjg3IDkyMjEuNSAyMzQuNVE5MjQ0IDE4MiA5Mjg0LjAgMTQyLjVROTMyNCAxMDMgOTM3OC4wIDgxLjVROTQzMiA2MCA5NDk1IDYwUTk1NTUgNjAgOTYwNy4wIDgwLjBROTY1OSAxMDAgOTcwMiAxNDRMOTc0OSA5N1E5NzAzIDQ2IDk2MzYuMCAyMC4wUTk1NjkgLTYgOTQ5MiAtNlpNOTkwMiAwVjcwMEgxMDM4MlY2MzZIOTk3NlY2NEgxMDM5N1YwWk05OTY4IDMyNFYzODdIMTAzMzhWMzI0Wk0xMDU2MSAwVjcwMEgxMDgyM1ExMDkxMiA3MDAgMTA5NzYuMCA2NzEuNVExMTA0MCA2NDMgMTEwNzQuNSA1ODkuNVExMTEwOSA1MzYgMTExMDkgNDYwUTExMTA5IDM4NiAxMTA3NC41IDMzMi41UTExMDQwIDI3OSAxMDk3Ni4wIDI1MC4wUTEwOTEyIDIyMSAxMDgyMyAyMjFIMTA2MDJMMTA2MzUgMjU2VjBaTTEwNjM1IDI1MCAxMDYwMiAyODZIMTA4MjFRMTA5MjYgMjg2IDEwOTgwLjUgMzMxLjVRMTEwMzUgMzc3IDExMDM1IDQ2MFExMTAzNSA1NDQgMTA5ODAuNSA1OTAuMFExMDkyNiA2MzYgMTA4MjEgNjM2SDEwNjAyTDEwNjM1IDY3MVpNMTEyNzAgMFY3MDBIMTE1NjFRMTE2NzIgNzAwIDExNzM1LjUgNjU0LjVRMTE3OTkgNjA5IDExNzk5IDUyMVExMTc5OSA0MzQgMTE3MzguMCAzODkuNVExMTY3NyAzNDUgMTE1NzggMzQ1TDExNTk1IDM3MFExMTcxMiAzNzAgMTE3NzMuMCAzMjQuMFExMTgzNCAyNzggMTE4MzQgMTg5UTExODM0IDk5IDExNzcwLjUgNDkuNVExMTcwNyAwIDExNTgwIDBaTTExMzQzIDU5SDExNTgwUTExNjY5IDU5IDExNzE1LjAgOTIuMFExMTc2MSAxMjUgMTE3NjEgMTk0UTExNzYxIDI2MiAxMTcxNS4wIDI5NC4wUTExNjY5IDMyNiAxMTU4MCAzMjZIMTEzNDNaTTExMzQzIDM4M0gxMTU1N1ExMTYzOCAzODMgMTE2ODEuNSA0MTUuNVExMTcyNSA0NDggMTE3MjUgNTEyUTExNzI1IDU3NiAxMTY4MS41IDYwOC41UTExNjM4IDY0MSAxMTU1NyA2NDFIMTEzNDNaTTEyMDE5IDBWNzAwSDEyMDkyVjEyMEwxMjU0MCA3MDBIMTI2MDdWMEgxMjUzNFY1NzlMMTIwODYgMFpNMTMxNDkgLTZRMTMwNzAgLTYgMTMwMDMuMCAyMC41UTEyOTM2IDQ3IDEyODg3LjAgOTUuMFExMjgzOCAxNDMgMTI4MTAuNSAyMDguMFExMjc4MyAyNzMgMTI3ODMgMzUwUTEyNzgzIDQyNyAxMjgxMC41IDQ5Mi4wUTEyODM4IDU1NyAxMjg4Ny41IDYwNS4wUTEyOTM3IDY1MyAxMzAwNC4wIDY3OS41UTEzMDcxIDcwNiAxMzE1MCA3MDZRMTMyMjYgNzA2IDEzMjkzLjAgNjgwLjVRMTMzNjAgNjU1IDEzNDA2IDYwNEwxMzM1OSA1NTdRMTMzMTYgNjAxIDEzMjY0LjAgNjIwLjVRMTMyMTIgNjQwIDEzMTUyIDY0MFExMzA4OSA2NDAgMTMwMzUuMCA2MTguNVExMjk4MSA1OTcgMTI5NDEuMCA1NTcuNVExMjkwMSA1MTggMTI4NzguNSA0NjUuNVExMjg1NiA0MTMgMTI4NTYgMzUwUTEyODU2IDI4NyAxMjg3OC41IDIzNC41UTEyOTAxIDE4MiAxMjk0MS4wIDE0Mi41UTEyOTgxIDEwMyAxMzAzNS4wIDgxLjVRMTMwODkgNjAgMTMxNTIgNjBRMTMyMTIgNjAgMTMyNjQuMCA4MC4wUTEzMzE2IDEwMCAxMzM1OSAxNDRMMTM0MDYgOTdRMTMzNjAgNDYgMTMyOTMuMCAyMC4wUTEzMjI2IC02IDEzMTQ5IC02WiIvPjwvc3ZnPg==" alt="GUSLI FM">
+<h1>Закрытый просмотр</h1>
+<form id="gate">
+<label for="pass">Пароль</label>
+<div class="field"><input id="pass" type="password" placeholder="Введите пароль" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-describedby="feedback" required>
+<button type="button" id="toggle" aria-label="Показать пароль" aria-pressed="false">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+</button></div>
+<button id="enter" type="submit"><span>Открыть сайт</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</form>
+<p id="feedback" role="status"></p><button id="retry" hidden>Повторить загрузку</button>
+<noscript>Чтобы открыть сайт, включите JavaScript.</noscript>
+</main><div id="progress" hidden></div>
+<script>
+'use strict';
+(()=>{
+const el=id=>document.getElementById(id);
+const form=el('gate'),password=el('pass'),toggle=el('toggle'),enter=el('enter'),feedback=el('feedback');
+const salt=new Uint8Array([193, 107, 240, 177, 50, 6, 79, 69, 107, 10, 154, 148, 230, 221, 155, 115]), utf=new TextEncoder(),dec=new TextDecoder();
+let activeKey, routes, files,frame,seq=0;
+const pending=new Map(),assets=new Map();
+toggle.onclick=()=>{
+ const show=password.type==='password';
+ password.type=show?'text':'password';
+ toggle.setAttribute('aria-pressed',String(show));
+ toggle.setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');
+};
+async function decrypt(name,key) {
+ const response=await fetch('./'+name,{credentials:'omit'});
+ if(!response.ok)throw Error('offline');
+ const data=new Uint8Array(await response.arrayBuffer());
+ if(data.length<28)throw Error('invalid');
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:utf.encode(name)},key,data.subarray(12));
+}
+async function unpack(parts){
+ const content=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+ return await new Response(content).json();
+}
+async function ensure(name){
+ if(Object.hasOwn(files,name))return;
+ const parts=routes[name];
+ if(!Array.isArray(parts))throw Error('Unknown file');
+ if(!pending.has(parts[0])){
+  const job=Promise.all(parts.map(n=>decrypt(n,activeKey))).then(unpack).then(data=>Object.assign(files,data)).finally(()=>pending.delete(parts[0]));
+  pending.set(parts[0],job);
+ }
+ await pending.get(parts[0]);
+}
+function bytes(str){
+ const s=atob(str),b=new Uint8Array(s.length);
+ for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);
+ return b;
+}
+const mime={webp:'image/webp',wav:'audio/wav',woff2:'font/woff2',svg:'image/svg+xml',css:'text/css',js:'application/javascript'};
+function urlFor(name){
+ if(assets.has(name))return assets.get(name);
+ const ext=name.split('.').pop();
+ let data=bytes(files[name]);
+ if(ext==='css')data=dec.decode(data).replace(/url\(([\w-]+\.woff2)\)/g,(_,n)=>'url('+urlFor('assets/'+n)+')');
+ if(name==='assets/site9.js')data=dec.decode(data).replace("audio.src=document.body.dataset.root+'assets/'+sources.get(id);","try{const track=await parent.getAudio15(sources.get(id));if(current!==id)return;audio.src=track;}catch(e){current=null;reflect();alert('Не удалось загрузить аудио. Попробуйте ещё раз.');return;}");
+ const address=URL.createObjectURL(new Blob([data],{type:mime[ext]}));
+ assets.set(name,address);
+ return address;
+}
+window.getAudio15=async file=>{const name='assets/'+file;await ensure(name);return urlFor(name)};
+const root='https://local.invalid/',home='index.html';
+function address(path,link){
+ const u=new URL(link,root+path);
+ return u.pathname.slice(1)+(u.pathname.endsWith('/')?'index.html':'')+u.hash;
+}
+async function render(){
+ const request=++seq;
+ const [name,fragment]=location.hash.slice(1).split('#');
+ const path=(name.endsWith('.html')&&(Object.hasOwn(routes,name)||Object.hasOwn(files,name)))?name:home;
+ el('progress').hidden=false;
+ try{
+  await ensure(path);
+  const links=/\b(href|src)="((?:\.\.?\/)+assets\/[^"]+)"/g;
+  const dependencies=Array.from(files[path].matchAll(links),m=>address(path,m[2]));
+  await Promise.all([...new Set(dependencies)].map(ensure));
+  if(request!==seq)return;
+  const doc=files[path].replace(links,(_,attr,link)=>attr+'="'+urlFor(address(path,link))+'"');
+  const previous=frame;frame=document.createElement('iframe');const active=frame;
+  active.title='GUSLI FM';
+  active.addEventListener('load',()=>{
+   const page=active.contentDocument;
+   if(!page?.body?.dataset.template||active!==frame)return;
+   document.title=page.title;
+   page.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0)return;
+    const link=a.getAttribute('href');
+    if(!link||/^(?:mailto:|https?:|tel:)/i.test(link))return;
+    if(link.startsWith('#')){e.preventDefault();page.getElementById(link.slice(1))?.scrollIntoView();return;}
+    const target=address(path,link),next=target.split('#')[0];
+    if(!Object.hasOwn(routes,next)&&!Object.hasOwn(files,next))return;
+    e.preventDefault();
+    if(e.ctrlKey||e.metaKey||e.shiftKey){window.open('#'+target,'_blank','noopener');return;}
+    history.replaceState({pos:active.contentWindow.scrollY},'');
+    if(location.hash==='#'+target){active.contentWindow.scrollTo(0,0);return;}
+    location.hash=target;
+   });
+   page.fonts.ready.then(()=>{
+    if(active!==frame)return;
+    if(history.state?.pos)active.contentWindow.scrollTo({top:history.state.pos,behavior:'instant'});
+    else if(fragment)page.getElementById(fragment)?.scrollIntoView({behavior:'instant'});
+   });
+  });
+  active.srcdoc=doc;
+  if(previous)previous.replaceWith(active);else document.body.append(active);
+  el('entry').hidden=true;
+ }catch(error){
+  if(request!==seq)return;
+  if(frame)frame.hidden=true;
+  el('entry').hidden=false;
+  form.hidden=true;
+  feedback.textContent='Не удалось загрузить страницу. Проверьте соединение и попробуйте ещё раз.';
+  el('retry').hidden=false;
+ }finally{if(request===seq)el('progress').hidden=true;}
+}
+el('retry').onclick=render;
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(enter.disabled)return;
+ const entered=password.value.trim();if(!entered){password.focus();return;}
+ if(!window.crypto?.subtle||!window.DecompressionStream){feedback.textContent='Откройте ссылку в актуальной версии браузера по HTTPS.';return;}
+ enter.disabled=true;
+ feedback.textContent='';
+ password.removeAttribute('aria-invalid');
+ enter.firstElementChild.textContent='Проверяем пароль…';
+ try{
+  const material=await crypto.subtle.importKey('raw',utf.encode(entered),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  const data=await unpack([await decrypt('start.bin',key)]);
+  activeKey=key;files=data.all;routes=data.map;
+  password.value='';password.type='password';
+  enter.firstElementChild.textContent='Открываем сайт…';
+  history.scrollRestoration='manual';
+  addEventListener('hashchange',render);
+  await render();
+ }catch(error){
+  enter.disabled=false;
+  enter.firstElementChild.textContent='Открыть сайт';
+  if(error.name==='OperationError'){
+   feedback.textContent='Неверный пароль. Попробуйте ещё раз.';
+   password.setAttribute('aria-invalid','true');password.focus();password.select();
+  }else feedback.textContent='Не удалось открыть сайт. Проверьте соединение и попробуйте ещё раз.';
+ }
+});
+})();
+</script></body></html>
