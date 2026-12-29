@@ -112,7 +112,7 @@ async function render(){
  el('progress').hidden=false;
  try{
   await ensure(path);
-  const links=/\b(href|src)="((?:\.\.?\/)+assets\/[^"]+)"/g;
+  const links=/\b(href|src|data-photo[0-9]+)="((?:\.\.?\/)+assets\/[^"]+)"/g;
   const dependencies=Array.from(files[path].matchAll(links),m=>address(path,m[2]));
   await Promise.all([...new Set(dependencies)].map(ensure));
   if(request!==seq)return;
