@@ -123,9 +123,18 @@ async function render(){
    const page=active.contentDocument;
    if(!page?.body?.dataset.template||active!==frame)return;
    document.title=page.title;
+   const originals=new WeakMap();
+   for(const anchor of page.querySelectorAll('a[href]')){
+    const original=anchor.getAttribute('href');
+    if(!original||/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(original)) continue;
+    const dest=address(path,original),file=dest.split('#')[0];
+    if(!file.endsWith('.html')||(!Object.hasOwn(routes,file)&&!Object.hasOwn(files,file)))continue;
+    originals.set(anchor,original);
+    anchor.href=location.origin+location.pathname+(dest===home?'':'#'+dest);
+   }
    page.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0)return;
-    const link=a.getAttribute('href');
+    const link=originals.get(a)||a.getAttribute('href');
     if(!link||/^(?:mailto:|https?:|tel:)/i.test(link))return;
     if(link.startsWith('#')){e.preventDefault();page.getElementById(link.slice(1))?.scrollIntoView();return;}
     const target=address(path,link),next=target.split('#')[0];
